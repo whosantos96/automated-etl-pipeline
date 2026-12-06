@@ -1,0 +1,8 @@
+event_id,sale_date,region,amount
+demo-001,2026-01-05,north,10.00
+demo-002,2026-01-05, north ,29.95
+demo-003,2026-01-06,south,125.99
+demo-004,2026-01-06,south,-3.00
+demo-001,2026-01-05,north,10.00
+demo-005,2026-02-30,east,5.00
+demo-002,2026-01-05,north,30.00

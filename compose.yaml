@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: warehouse
+      POSTGRES_DB: warehouse
+      POSTGRES_PASSWORD: ${ETL_DB_PASSWORD:?Set ETL_DB_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U warehouse -d warehouse"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes: [warehouse-data:/var/lib/postgresql/data]
+  etl:
+    build: .
+    environment:
+      PGHOST: db
+      PGDATABASE: warehouse
+      PGUSER: warehouse
+      PGPASSWORD: ${ETL_DB_PASSWORD:?Set ETL_DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  warehouse-data:
